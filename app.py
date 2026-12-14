@@ -34,7 +34,6 @@ OFICINAS_CONFIG = {
 
 TURMAS_DISPONIVEIS = ["1", "2", "3", "4", "5", "6", "E1", "E2", "M1", "M2", "M3", "M4"]
 
-# Conecta com a Planilha Google sem cache para evitar conflito de vagas
 conn = st.connection("gsheets", type=GSheetsConnection)
 
 def carregar_dados():
@@ -48,9 +47,6 @@ df_inscricoes = carregar_dados()
 st.sidebar.title("Menu de Navegação")
 pagina = st.sidebar.radio("Escolha uma opção:", ["Inscrição de Alunos", "Dashboard Administração"])
 
-# ==========================================
-# TELA 1: INSCRIÇÃO DE ALUNOS
-# ==========================================
 if pagina == "Inscrição de Alunos":
     st.title("Inscrição em Atividades Extracurriculares")
     st.write(f"Selecione o turno e a oficina desejada. **Atenção:** Cada aluno pode se inscrever em apenas **1 oficina** utilizando o e-mail institucional ({DOMINIO_ESCOLA}).")
@@ -81,6 +77,7 @@ if pagina == "Inscrição de Alunos":
         submit = st.form_submit_button("Confirmar Inscrição")
 
         if submit:
+            st.session_state.pop("comprovante_aluno", None)
             nome_limpo = nome_aluno.strip()
             email_limpo = email_aluno.strip().lower()
 
@@ -112,12 +109,19 @@ if pagina == "Inscrição de Alunos":
                     }])
                     df_atualizado = pd.concat([df_atual, nova_linha], ignore_index=True)
                     conn.update(data=df_atualizado)
-                    st.success(f"Inscrição confirmada para **{nome_limpo}** (Turma {turma_aluno}) em **{oficina_selecionada}** ({turno}).")
+                    
+                    st.session_state["comprovante_aluno"] = (
+                        f"**INSCRIÇÃO CONFIRMADA!**\n\n"
+                        f"- **Aluno:** {nome_limpo} (Turma {turma_aluno})\n"
+                        f"- **Oficina:** {oficina_selecionada}\n"
+                        f"- **Turno:** {turno}\n\n"
+                        f"Sua vaga já está garantida. Você pode tirar um print desta tela como comprovante."
+                    )
                     st.rerun()
 
-# ==========================================
-# TELA 2: DASHBOARD DA ADMINISTRAÇÃO
-# ==========================================
+    if "comprovante_aluno" in st.session_state:
+        st.success(st.session_state["comprovante_aluno"])
+
 elif pagina == "Dashboard Administração":
     st.title("Painel Administrativo - Controle de Vagas")
     
@@ -174,7 +178,7 @@ elif pagina == "Dashboard Administração":
 
             st.dataframe(df_filtrado, use_container_width=True, hide_index=True)
 
-            csv = df_filtrado.to_csv(index=False).encode('utf-8-sig')
+            csv = df_filtrado.to_csv(index=False).encode("utf-8-sig")
             st.download_button(
                 label="Baixar Lista em Excel (CSV)",
                 data=csv,
