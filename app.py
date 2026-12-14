@@ -8,26 +8,27 @@ DOMINIO_ESCOLA = "@tecnicarobertorocca.com.br"
 
 OFICINAS_CONFIG = {
     "Manhã": {
-        "Robótica Educacional (10:25 - 12:05)": {"vagas": 20, "resp": "Líder Leandro"},
-        "Eletricidade Predial (10:25 - 12:05)": {"vagas": 20, "resp": "Líder Daniel"},
-        "Dissecação de Peixe (10:25 - 12:05)": {"vagas": 32, "resp": "Joana e Thalita"},
-        "Flag Football (10:25 - 12:05)": {"vagas": 14, "resp": "Victor"},
-        "Teste de chama (10:25 - 12:05)": {"vagas": 16, "resp": "Camille"},
-        "Impressora 3D (10:25 - 12:05)": {"vagas": 20, "resp": "Vargas"},
-        "Exclusiva para alunos FRC (10:25 - 12:05)": {"vagas": 30, "resp": "Pedro"},
-        "Preparação para estudos no exterior (10:25 - 11:15)": {"vagas": 32, "resp": "Carlos"},
-        "Clube de Leitura - Hérica (10:25 - 11:15)": {"vagas": 32, "resp": "Hérica"},
-        "Clube de Leitura - Guilherme (11:15 - 12:05)": {"vagas": 32, "resp": "Líder Guilherme"},
-        "Xadrez (11:15 - 12:05)": {"vagas": 8, "resp": "Xandy"},
+        "Robótica Educacional (10:25 - 12:05) - Sala: Ginásio": {"vagas": 20, "resp": "Líder Leandro"},
+        "Eletricidade Predial (10:25 - 12:05) - Sala: Lab. Eletrônica": {"vagas": 20, "resp": "Líder Daniel"},
+        "Jogos de Tabuleiro (10:25 - 12:05) - Sala: Refeitório 1º andar": {"vagas": 32, "resp": "LARA"},
+        "Clube de Leitura - Guilherme (10:25 - 11:15) - Sala: Simuladores industriais": {"vagas": 32, "resp": "Líder Guilherme"},
+        "Xadrez (11:15 - 12:05) - Sala: Sala de Estudos": {"vagas": 8, "resp": "Xandy"},
+        "Preparação para estudos no exterior (10:25 - 11:15) - Sala: Lab metrologia": {"vagas": 32, "resp": "Carlos"},
+        "Clube de Leitura - Hérica (11:15 - 12:05) - Sala: Simuladores industriais": {"vagas": 32, "resp": "Hérica"},
+        "Corte a Laser (10:25 - 12:05) - Sala: Lab. Ajustes Mecânicos": {"vagas": 20, "resp": "Rodnei"},
+        "Voces de nuestra América (10:25 - 12:05) - Sala: Lab refrigeração": {"vagas": 15, "resp": "Mônica"},
+        "Impressora 3D (10:25 - 12:05) - Sala: T-LAB": {"vagas": 20, "resp": "Vargas"},
+        "Do ar comprimido ao Código: Integração de pneumática e CLP (10:25 - 12:05) - Sala: Lab. Pneumática": {"vagas": 20, "resp": "Igor / Joelmir"},
     },
     "Tarde": {
-        "Robótica Educacional (13:45 - 15:25)": {"vagas": 20, "resp": "Líder Leandro"},
-        "Eletricidade Predial (13:45 - 15:25)": {"vagas": 20, "resp": "Líder Daniel"},
-        "Dissecação de Peixe (13:45 - 15:25)": {"vagas": 32, "resp": "Joana e Thalita"},
-        "Flag Football (13:45 - 15:25)": {"vagas": 14, "resp": "Victor"},
-        "Clube de Leitura - Guilherme (13:45 - 15:25)": {"vagas": 32, "resp": "Líder Guilherme"},
-        "Impressora 3D (13:45 - 15:25)": {"vagas": 20, "resp": "Vargas"},
-        "Exclusiva para alunos FRC (13:45 - 15:25)": {"vagas": 30, "resp": "Pedro"},
+        "Robótica Educacional (13:45 - 15:25) - Sala: Ginásio": {"vagas": 20, "resp": "Líder Leandro"},
+        "Eletricidade Predial (13:45 - 15:25) - Sala: Lab. Eletrônica": {"vagas": 20, "resp": "Líder Daniel"},
+        "Clube de Leitura - Guilherme (13:45 - 15:25) - Sala: Simuladores industriais": {"vagas": 32, "resp": "Líder Guilherme"},
+        "Corte a Laser (13:45 - 15:25) - Sala: Lab. Ajustes Mecânicos": {"vagas": 20, "resp": "Rodnei"},
+        "Jogos de Tabuleiro (13:45 - 15:25) - Sala: Refeitório 1º andar": {"vagas": 32, "resp": "LARA"},
+        "Voces de nuestra América (13:45 - 15:25) - Sala: Lab refrigeração": {"vagas": 15, "resp": "Mônica"},
+        "Impressora 3D (13:45 - 15:25) - Sala: T-LAB": {"vagas": 20, "resp": "Vargas"},
+        "Do ar comprimido ao Código: Integração de pneumática e CLP (13:45 - 15:25) - Sala: Lab. Pneumática": {"vagas": 20, "resp": "Igor / Joelmir"},
     }
 }
 
@@ -83,7 +84,6 @@ if pagina == "Inscrição de Alunos":
             nome_limpo = nome_aluno.strip()
             email_limpo = email_aluno.strip().lower()
 
-            # Lê novamente na hora do clique para evitar que dois alunos peguem a última vaga juntos
             df_atual = carregar_dados()
             qtd_atual = len(df_atual[(df_atual["turno"] == turno) & (df_atual["oficina"] == oficina_selecionada)])
             limite_oficina = oficinas_do_turno[oficina_selecionada]["vagas"]
@@ -123,7 +123,6 @@ elif pagina == "Dashboard Administração":
     
     senha = st.sidebar.text_input("Senha da Administração:", type="password")
     
-    # Busca a senha do cofre seguro (Secrets) do Streamlit
     if senha != st.secrets["senha_admin"]:
         st.info("Digite a senha da administração no menu lateral para visualizar os dados.")
     else:
